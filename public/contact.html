@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact Clompute - Request remote IT support services. Fill out our secure form to get help with your technical issues.">
+    <meta name="keywords" content="Contact IT Support, Request Remote Help, Technical Support Form, IT Assistance">
+    <title>Contact Us - Clompute</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="/" class="logo">Clo<span>mpute</span></a>
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/services.html">Services</a></li>
+                    <li><a href="/pricing.html">Pricing</a></li>
+                    <li><a href="/about.html">About Us</a></li>
+                    <li><a href="/contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Request Remote Support</h1>
+            <p>Fill out the form below to request IT assistance. We'll review your request and contact you shortly.</p>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section>
+        <div class="container">
+            <div class="contact-form">
+                <div id="formAlert" class="alert"></div>
+                
+                <form id="supportRequestForm">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required placeholder="Enter your email address">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="country">Country *</label>
+                        <select id="country" name="country" required>
+                            <option value="">Select your country</option>
+                            <option value="US">United States</option>
+                            <option value="UK">United Kingdom</option>
+                            <option value="CA">Canada</option>
+                            <option value="AU">Australia</option>
+                            <option value="DE">Germany</option>
+                            <option value="FR">France</option>
+                            <option value="ES">Spain</option>
+                            <option value="IT">Italy</option>
+                            <option value="NL">Netherlands</option>
+                            <option value="SE">Sweden</option>
+                            <option value="NO">Norway</option>
+                            <option value="DK">Denmark</option>
+                            <option value="FI">Finland</option>
+                            <option value="IE">Ireland</option>
+                            <option value="NZ">New Zealand</option>
+                            <option value="OTHER">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="issue">Describe Your Issue *</label>
+                        <textarea id="issue" name="issue_description" required placeholder="Please describe the technical issue you're experiencing. Include any relevant details such as:&#10;- What software or service is affected&#10;- Any error messages you're seeing&#10;- Steps you've already tried&#10;- How this issue is impacting your work"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="consent" name="consent_given" required>
+                            <label for="consent">I confirm that I am requesting independent IT support and consent to remote access for troubleshooting purposes. I understand that Clompute is an independent service provider and is not affiliated with Microsoft, Apple, or any other brand.</label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-large" style="width: 100%;">Submit Request</button>
+                </form>
+
+                <!-- Success Message (hidden by default) -->
+                <div id="successMessage" class="hidden" style="text-align: center; padding: 40px 20px;">
+                    <div class="card-icon" style="color: var(--success-color); font-size: 4rem; margin-bottom: 1rem;">✓</div>
+                    <h3 style="color: var(--success-color); margin-bottom: 1rem;">Request Submitted Successfully!</h3>
+                    <p style="color: var(--text-color); margin-bottom: 1rem;">Thank you for contacting us. We have received your support request and will review it shortly.</p>
+                    <p style="color: var(--text-light); margin-bottom: 2rem;">You will receive an email confirmation at the address you provided, along with next steps for scheduling your remote support session.</p>
+                    <a href="/" class="btn btn-secondary">Return to Home</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What Happens Next Section -->
+    <section>
+        <div class="container">
+            <div class="section-title">
+                <h2>What Happens Next?</h2>
+                <p>Here's what to expect after submitting your request</p>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h4>Request Review</h4>
+                    <p>Our team reviews your request to understand your needs and determine the best approach.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h4>Confirmation Email</h4>
+                    <p>You'll receive an email with service details, pricing confirmation, and available time slots.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h4>Schedule Session</h4>
+                    <p>Choose a convenient time for your remote support session and complete the payment.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h4>Remote Session</h4>
+                    <p>Connect securely at your scheduled time and get your issue resolved.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Information Section -->
+    <section style="background-color: var(--primary-light);">
+        <div class="container">
+            <div class="section-title">
+                <h2>Have Questions?</h2>
+                <p>If you have questions before submitting a request, we're here to help</p>
+            </div>
+            <div class="cards-grid">
+                <div class="card" style="text-align: center;">
+                    <div class="card-icon">📧</div>
+                    <h3>Email Us</h3>
+                    <p style="color: var(--text-light);">For general inquiries, you can reach us at:</p>
+                    <p><a href="mailto:support@clompute.com">support@clompute.com</a></p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div class="card-icon">ℹ️</div>
+                    <h3>Response Time</h3>
+                    <p style="color: var(--text-light);">We typically respond to requests within:</p>
+                    <p><strong>24-48 business hours</strong></p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div class="card-icon">🌐</div>
+                    <h3>Service Areas</h3>
+                    <p style="color: var(--text-light);">We provide remote support to clients in:</p>
+                    <p><strong>USA, UK, Europe & Australia</strong></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Important Notice -->
+    <section>
+        <div class="container">
+            <div class="disclaimer-box" style="text-align: center; max-width: 800px; margin: 0 auto;">
+                <p style="margin-bottom: 0; color: var(--text-color);">
+                    <strong>Important:</strong> Clompute is an independent third-party IT support provider. We are not affiliated with Microsoft, Apple, Google, or any other company. By submitting this form, you acknowledge that you are requesting independent IT support services.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Clompute</h4>
+                    <p>Independent Cloud & Remote IT Support</p>
+                    <p>Professional remote assistance for individuals and small businesses.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="/">Home</a>
+                    <a href="/services.html">Services</a>
+                    <a href="/pricing.html">Pricing</a>
+                    <a href="/about.html">About Us</a>
+                    <a href="/contact.html">Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <a href="/privacy.html">Privacy Policy</a>
+                    <a href="/terms.html">Terms of Service</a>
+                    <a href="/disclaimer.html">Disclaimer</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Important Notice</h4>
+                    <p>Clompute is an independent IT support provider and is not affiliated with Microsoft, Apple, Google, or any other company.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Clompute. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+    <script>
+        document.getElementById('supportRequestForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                country: document.getElementById('country').value,
+                issue_description: document.getElementById('issue').value,
+                consent_given: document.getElementById('consent').checked
+            };
+
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+
+            try {
+                const response = await fetch('/api/support/request', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const result = await response.json();
+
+                if (response.ok && result.success) {
+                    document.getElementById('supportRequestForm').classList.add('hidden');
+                    document.getElementById('successMessage').classList.remove('hidden');
+                } else {
+                    showAlert('formAlert', result.error || 'An error occurred. Please try again.', 'error');
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Submit Request';
+                }
+            } catch (error) {
+                showAlert('formAlert', 'An error occurred. Please check your connection and try again.', 'error');
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Submit Request';
+            }
+        });
+
+        function showAlert(elementId, message, type) {
+            const alert = document.getElementById(elementId);
+            alert.textContent = message;
+            alert.className = `alert alert-${type}`;
+            alert.style.display = 'block';
+            
+            setTimeout(() => {
+                alert.style.display = 'none';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

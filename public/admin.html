@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Admin Panel - Clompute</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary-color: #0066cc;
+            --primary-light: #e6f0ff;
+            --secondary-color: #00a3e0;
+            --accent-color: #00cc66;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --text-color: #333;
+            --text-muted: #666;
+            --text-light: #999;
+            --white: #ffffff;
+            --light-gray: #f5f7fa;
+            --border-color: #e0e0e0;
+            --border-radius: 4px;
+            --shadow: 0 2px 4px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        /* Admin Layout */
+        .admin-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: #1a1a2e;
+            color: white;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 100;
+        }
+        
+        .sidebar-header {
+            padding: 25px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .sidebar-header h2 {
+            margin: 0;
+            color: white;
+            font-size: 1.4rem;
+        }
+        
+        .sidebar-header h2 span {
+            color: var(--primary-color);
+        }
+        
+        .sidebar-nav {
+            padding: 20px 0;
+        }
+        
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 25px;
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+        }
+        
+        .sidebar-nav a:hover {
+            background: rgba(255,255,255,0.05);
+            color: white;
+            border-left-color: var(--primary-color);
+        }
+        
+        .sidebar-nav a.active {
+            background: rgba(0,102,204,0.2);
+            color: white;
+            border-left-color: var(--primary-color);
+        }
+        
+        /* Main Content */
+        .main-content {
+            margin-left: 260px;
+            flex: 1;
+            padding: 30px;
+            background: #f5f7fa;
+            min-height: 100vh;
+        }
+        
+        .page-header {
+            margin-bottom: 30px;
+        }
+        
+        .page-header h1 {
+            color: #1a1a2e;
+            margin-bottom: 5px;
+        }
+        
+        .page-header p {
+            color: #666;
+        }
+        
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .card-header h3 {
+            margin: 0;
+            color: #1a1a2e;
+        }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #1a1a2e;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        /* Status Badges */
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        .badge-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .badge-completed {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .badge-published {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .badge-draft {
+            background: #e2e3e5;
+            color: #383d41;
+        }
+        
+        .badge-paid {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        /* Buttons */
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #0052a3;
+        }
+        
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 0.85rem;
+        }
+        
+        /* Forms */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #1a1a2e;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 200;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-overlay.active {
+            display: flex;
+        }
+        
+        .modal {
+            background: white;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .modal-header h3 {
+            margin: 0;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+        
+        .modal-footer {
+            padding: 20px;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        /* Rich Editor */
+        .editor-toolbar {
+            display: flex;
+            gap: 5px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 4px 4px 0 0;
+        }
+        
+        .editor-toolbar button {
+            padding: 5px 10px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        
+        .editor-toolbar button:hover {
+            background: #e9ecef;
+        }
+        
+        .rich-editor {
+            min-height: 300px;
+            border: 1px solid #ddd;
+            border-top: none;
+            border-radius: 0 0 4px 4px;
+            padding: 15px;
+        }
+        
+        .rich-editor:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        /* Login Page */
+        .login-page {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #f5f7fa;
+        }
+        
+        .login-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        .login-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .login-title h1 {
+            color: #1a1a2e;
+            margin-bottom: 10px;
+        }
+        
+        .login-title p {
+            color: #666;
+        }
+        
+        .alert {
+            padding: 12px 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+        
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        /* Filter Bar */
+        .filter-bar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+        
+        .filter-bar select {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            margin-top: 20px;
+        }
+        
+        .pagination button {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .pagination button:hover:not(:disabled) {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .pagination button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .pagination button.active {
+            background: var(--primary-color);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="login-page" style="display: none;">
+        <div class="login-card">
+            <div class="login-title">
+                <h1 class="logo">Clo<span>mpute</span></h1>
+                <p>Admin Panel</p>
+            </div>
+            <div id="loginAlert"></div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginUsername">Username</label>
+                    <input type="text" id="loginUsername" required placeholder="Enter username">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required placeholder="Enter password">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+            </form>
+            <p style="text-align: center; margin-top: 20px; color: #666; font-size: 0.9rem;">
+                Default: admin / admin123
+            </p>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" style="display: none;">
+        <div class="admin-layout">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h2>Clo<span>mpute</span></h2>
+                </div>
+                <nav class="sidebar-nav">
+                    <a href="#" class="active" data-page="dashboard">📊 Dashboard</a>
+                    <a href="#" data-page="support-requests">📋 Support Requests</a>
+                    <a href="#" data-page="payments">💳 Payments</a>
+                    <a href="#" data-page="posts">📝 Posts/Blog</a>
+                    <a href="#" onclick="doLogout()">🚪 Logout</a>
+                </nav>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Dashboard -->
+                <div id="dashboardPage" class="page">
+                    <div class="page-header">
+                        <h1>Dashboard</h1>
+                        <p>Overview of your business</p>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value" id="statTotalRequests">0</div>
+                            <div class="stat-label">Total Requests</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="statPending">0</div>
+                            <div class="stat-label">Pending</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="statCompleted">0</div>
+                            <div class="stat-label">Completed</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="statRevenue">$0</div>
+                            <div class="stat-label">Revenue</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="statPosts">0</div>
+                            <div class="stat-label">Total Posts</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="statPublished">0</div>
+                            <div class="stat-label">Published</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Support Requests -->
+                <div id="supportRequestsPage" class="page" style="display: none;">
+                    <div class="page-header">
+                        <h1>Support Requests</h1>
+                        <p>Manage customer support requests</p>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="filter-bar">
+                            <select id="requestFilter">
+                                <option value="">All Status</option>
+                                <option value="pending">Pending</option>
+                                <option value="completed">Completed</option>
+                            </select>
+                            <button class="btn btn-primary" onclick="loadRequests()">Filter</button>
+                        </div>
+                        
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Country</th>
+                                        <th>Status</th>
+                                        <th>Payment</th>
+                                        <th>Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="requestsTable">
+                                    <tr><td colspan="8" style="text-align:center;color:#666;">Loading...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="pagination" id="requestsPagination"></div>
+                    </div>
+                </div>
+
+                <!-- Payments -->
+                <div id="paymentsPage" class="page" style="display: none;">
+                    <div class="page-header">
+                        <h1>Payments</h1>
+                        <p>Track payment transactions</p>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="filter-bar">
+                            <select id="paymentFilter">
+                                <option value="">All Status</option>
+                                <option value="pending">Pending</option>
+                                <option value="completed">Completed</option>
+                            </select>
+                            <button class="btn btn-primary" onclick="loadPayments()">Filter</button>
+                        </div>
+                        
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Customer</th>
+                                        <th>Amount</th>
+                                        <th>PayPal Order</th>
+                                        <th>Status</th>
+                                        <th>Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="paymentsTable">
+                                    <tr><td colspan="7" style="text-align:center;color:#666;">Loading...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="pagination" id="paymentsPagination"></div>
+                    </div>
+                </div>
+
+                <!-- Posts/Blog -->
+                <div id="postsPage" class="page" style="display: none;">
+                    <div class="page-header">
+                        <h1>Posts / Blog</h1>
+                        <p>Manage blog posts and articles</p>
+                    </div>
+                    
+                    <div class="card">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+                            <div class="filter-bar" style="margin-bottom:0;">
+                                <select id="postFilter">
+                                    <option value="">All Status</option>
+                                    <option value="published">Published</option>
+                                    <option value="draft">Draft</option>
+                                </select>
+                                <button class="btn btn-primary" onclick="loadPosts()">Filter</button>
+                            </div>
+                            <button class="btn btn-primary" onclick="openPostModal()">+ New Post</button>
+                        </div>
+                        
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Title</th>
+                                        <th>Status</th>
+                                        <th>Created</th>
+                                        <th>Updated</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="postsTable">
+                                    <tr><td colspan="5" style="text-align:center;color:#666;">Loading...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="pagination" id="postsPagination"></div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Request Detail Modal -->
+    <div class="modal-overlay" id="requestModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Request Details</h3>
+                <button class="modal-close" onclick="closeModal('requestModal')">&times;</button>
+            </div>
+            <div class="modal-body" id="requestModalBody"></div>
+            <div class="modal-footer">
+                <select id="requestStatusSelect" style="padding:8px;border-radius:4px;">
+                    <option value="pending">Pending</option>
+                    <option value="completed">Completed</option>
+                </select>
+                <button class="btn btn-primary" onclick="updateRequestStatus()">Update</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Post Modal -->
+    <div class="modal-overlay" id="postModal">
+        <div class="modal" style="max-width:800px;">
+            <div class="modal-header">
+                <h3 id="postModalTitle">New Post</h3>
+                <button class="modal-close" onclick="closeModal('postModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="postForm">
+                    <input type="hidden" id="postId">
+                    <div class="form-group">
+                        <label>Title *</label>
+                        <input type="text" id="postTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Excerpt</label>
+                        <textarea id="postExcerpt" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Content *</label>
+                        <div class="editor-toolbar">
+                            <button type="button" onclick="execCmd('bold')"><strong>B</strong></button>
+                            <button type="button" onclick="execCmd('italic')"><em>I</em></button>
+                            <button type="button" onclick="execCmd('underline')"><u>U</u></button>
+                            <button type="button" onclick="execCmd('insertUnorderedList')">List</button>
+                            <button type="button" onclick="execCmd('formatBlock','h2')">H2</button>
+                            <button type="button" onclick="execCmd('formatBlock','h3')">H3</button>
+                        </div>
+                        <div class="rich-editor" id="postContent" contenteditable="true"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Featured Image</label>
+                        <input type="file" id="postImage" accept="image/*">
+                    </div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select id="postStatus">
+                            <option value="draft">Draft</option>
+                            <option value="published">Published</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('postModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="savePost()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // API Helper
+        const API = {
+            baseURL: '/api',
+            token: null,
+            
+            async request(endpoint, options = {}) {
+                const url = this.baseURL + endpoint;
+                const headers = {
+                    ...options.headers
+                };
+                
+                if (this.token) {
+                    headers['Authorization'] = `Bearer ${this.token}`;
+                }
+                
+                const response = await fetch(url, {
+                    ...options,
+                    headers
+                });
+                
+                const data = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(data.error || 'Request failed');
+                }
+                
+                return data;
+            },
+            
+            async get(endpoint) {
+                return this.request(endpoint);
+            },
+            
+            async post(endpoint, data) {
+                return this.request(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+            },
+            
+            async patch(endpoint, data) {
+                return this.request(endpoint, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+            },
+            
+            async delete(endpoint) {
+                return this.request(endpoint, { method: 'DELETE' });
+            },
+            
+            async upload(endpoint, formData) {
+                const url = this.baseURL + endpoint;
+                const headers = {};
+                
+                if (this.token) {
+                    headers['Authorization'] = `Bearer ${this.token}`;
+                }
+                
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers,
+                    body: formData
+                });
+                
+                return response.json();
+            }
+        };
+
+        // Auth Helper
+        const Auth = {
+            async login(username, password) {
+                const data = await API.post('/auth/login', { username, password });
+                if (data.success) {
+                    this.token = data.token;
+                    localStorage.setItem('authToken', data.token);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    return { success: true };
+                }
+                return { success: false, error: data.error };
+            },
+            
+            logout() {
+                this.token = null;
+                localStorage.removeItem('authToken');
+                localStorage.removeItem('user');
+            },
+            
+            async verify() {
+                try {
+                    const data = await API.get('/auth/verify');
+                    return data.authenticated;
+                } catch {
+                    return false;
+                }
+            },
+            
+            getToken() {
+                return localStorage.getItem('authToken');
+            },
+            
+            isAuthenticated() {
+                return !!this.getToken();
+            }
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', async () => {
+            const token = Auth.getToken();
+            if (token) {
+                API.token = token;
+                const verified = await Auth.verify();
+                if (verified) {
+                    showDashboard();
+                } else {
+                    showLogin();
+                }
+            } else {
+                showLogin();
+            }
+        });
+
+        function showLogin() {
+            document.getElementById('loginPage').style.display = 'flex';
+            document.getElementById('adminDashboard').style.display = 'none';
+        }
+
+        function showDashboard() {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('adminDashboard').style.display = 'block';
+            loadDashboard();
+        }
+
+        // Login Form
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            const result = await Auth.login(username, password);
+            if (result.success) {
+                showDashboard();
+            } else {
+                document.getElementById('loginAlert').innerHTML = 
+                    `<div class="alert alert-error">${result.error || 'Login failed'}</div>`;
+            }
+        });
+
+        function doLogout() {
+            Auth.logout();
+            location.reload();
+        }
+
+        // Navigation
+        document.querySelectorAll('.sidebar-nav a[data-page]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const page = link.getAttribute('data-page');
+                showPage(page);
+                
+                document.querySelectorAll('.sidebar-nav a').forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+
+        function showPage(pageName) {
+            document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+            document.getElementById(pageName + 'Page').style.display = 'block';
+            
+            switch(pageName) {
+                case 'dashboard': loadDashboard(); break;
+                case 'support-requests': loadRequests(); break;
+                case 'payments': loadPayments(); break;
+                case 'posts': loadPosts(); break;
+            }
+        }
+
+        // Dashboard
+        async function loadDashboard() {
+            try {
+                const stats = await API.get('/admin/stats');
+                document.getElementById('statTotalRequests').textContent = stats.supportRequests;
+                document.getElementById('statPending').textContent = stats.pendingRequests;
+                document.getElementById('statCompleted').textContent = stats.completedRequests;
+                document.getElementById('statRevenue').textContent = '$' + parseFloat(stats.totalRevenue || 0).toFixed(2);
+                document.getElementById('statPosts').textContent = stats.postsCount;
+                document.getElementById('statPublished').textContent = stats.publishedPosts;
+            } catch (error) {
+                console.error('Dashboard error:', error);
+            }
+        }
+
+        // Support Requests
+        let currentRequestPage = 1;
+        
+        async function loadRequests(page = 1) {
+            currentRequestPage = page;
+            const status = document.getElementById('requestFilter').value;
+            let url = `/admin/support-requests?page=${page}&limit=10`;
+            if (status) url += `&status=${status}`;
+            
+            try {
+                const data = await API.get(url);
+                const tbody = document.getElementById('requestsTable');
+                
+                if (data.requests.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:#666;">No requests found</td></tr>';
+                    return;
+                }
+                
+                tbody.innerHTML = data.requests.map(req => `
+                    <tr>
+                        <td>${req.id}</td>
+                        <td>${req.name}</td>
+                        <td>${req.email}</td>
+                        <td>${req.country}</td>
+                        <td><span class="badge badge-${req.status}">${req.status}</span></td>
+                        <td><span class="badge badge-${req.payment_status === 'paid' ? 'paid' : 'pending'}">${req.payment_status}</span></td>
+                        <td>${new Date(req.created_at).toLocaleDateString()}</td>
+                        <td>
+                            <button class="btn btn-primary btn-sm" onclick="viewRequest(${req.id})">View</button>
+                        </td>
+                    </tr>
+                `).join('');
+                
+                renderPagination('requestsPagination', page, data.totalPages, loadRequests);
+            } catch (error) {
+                console.error('Requests error:', error);
+                document.getElementById('requestsTable').innerHTML = 
+                    '<tr><td colspan="8" style="text-align:center;color:#dc3545;">Error loading requests</td></tr>';
+            }
+        }
+
+        let currentRequestId = null;
+        
+        async function viewRequest(id) {
+            currentRequestId = id;
+            let url = `/admin/support-requests?page=1&limit=100`;
+            
+            try {
+                const data = await API.get(url);
+                const req = data.requests.find(r => r.id === id);
+                if (!req) return;
+                
+                document.getElementById('requestModalBody').innerHTML = `
+                    <div class="form-group">
+                        <label>Name</label>
+                        <p>${req.name}</p>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <p>${req.email}</p>
+                    </div>
+                    <div class="form-group">
+                        <label>Country</label>
+                        <p>${req.country}</p>
+                    </div>
+                    <div class="form-group">
+                        <label>Issue</label>
+                        <p>${req.issue_description}</p>
+                    </div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <p><span class="badge badge-${req.status}">${req.status}</span></p>
+                    </div>
+                `;
+                
+                document.getElementById('requestStatusSelect').value = req.status;
+                document.getElementById('requestModal').classList.add('active');
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        async function updateRequestStatus() {
+            if (!currentRequestId) return;
+            const status = document.getElementById('requestStatusSelect').value;
+            
+            try {
+                await API.patch(`/admin/support-requests/${currentRequestId}`, { status });
+                closeModal('requestModal');
+                loadRequests(currentRequestPage);
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        // Payments
+        let currentPaymentPage = 1;
+        
+        async function loadPayments(page = 1) {
+            currentPaymentPage = page;
+            const status = document.getElementById('paymentFilter').value;
+            let url = `/admin/payments?page=${page}&limit=10`;
+            if (status) url += `&status=${status}`;
+            
+            try {
+                const data = await API.get(url);
+                const tbody = document.getElementById('paymentsTable');
+                
+                if (data.payments.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#666;">No payments found</td></tr>';
+                    return;
+                }
+                
+                tbody.innerHTML = data.payments.map(pay => `
+                    <tr>
+                        <td>${pay.id}</td>
+                        <td>${pay.name || 'N/A'}<br><small>${pay.email || ''}</small></td>
+                        <td>$${parseFloat(pay.amount || 0).toFixed(2)}</td>
+                        <td>${pay.paypal_order_id || 'N/A'}</td>
+                        <td><span class="badge badge-${pay.status}">${pay.status}</span></td>
+                        <td>${new Date(pay.created_at).toLocaleDateString()}</td>
+                        <td>
+                            ${pay.status === 'pending' ? `<button class="btn btn-success btn-sm" onclick="completePayment(${pay.id})">Complete</button>` : ''}
+                        </td>
+                    </tr>
+                `).join('');
+                
+                renderPagination('paymentsPagination', page, data.totalPages, loadPayments);
+            } catch (error) {
+                console.error('Payments error:', error);
+            }
+        }
+
+        async function completePayment(id) {
+            if (!confirm('Mark this payment as completed?')) return;
+            
+            try {
+                await API.patch(`/admin/payments/${id}`, { status: 'completed' });
+                loadPayments(currentPaymentPage);
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        // Posts
+        let currentPostPage = 1;
+        
+        async function loadPosts(page = 1) {
+            currentPostPage = page;
+            const status = document.getElementById('postFilter').value;
+            let url = `/posts/admin/all?page=${page}&limit=10`;
+            if (status) url += `&status=${status}`;
+            
+            try {
+                const data = await API.get(url);
+                const tbody = document.getElementById('postsTable');
+                
+                if (data.posts.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#666;">No posts found</td></tr>';
+                    return;
+                }
+                
+                tbody.innerHTML = data.posts.map(post => `
+                    <tr>
+                        <td>${post.title}</td>
+                        <td><span class="badge badge-${post.status}">${post.status}</span></td>
+                        <td>${new Date(post.created_at).toLocaleDateString()}</td>
+                        <td>${new Date(post.updated_at).toLocaleDateString()}</td>
+                        <td>
+                            <button class="btn btn-danger btn-sm" onclick="deletePost(${post.id})">Delete</button>
+                        </td>
+                    </tr>
+                `).join('');
+                
+                renderPagination('postsPagination', page, data.totalPages, loadPosts);
+            } catch (error) {
+                console.error('Posts error:', error);
+                document.getElementById('postsTable').innerHTML = 
+                    '<tr><td colspan="5" style="text-align:center;color:#dc3545;">Error loading posts</td></tr>';
+            }
+        }
+
+        function openPostModal() {
+            document.getElementById('postModalTitle').textContent = 'New Post';
+            document.getElementById('postId').value = '';
+            document.getElementById('postTitle').value = '';
+            document.getElementById('postExcerpt').value = '';
+            document.getElementById('postContent').innerHTML = '';
+            document.getElementById('postStatus').value = 'draft';
+            document.getElementById('postImage').value = '';
+            document.getElementById('postModal').classList.add('active');
+        }
+
+        function execCmd(cmd, value = null) {
+            document.execCommand(cmd, false, value);
+        }
+
+        async function savePost() {
+            const title = document.getElementById('postTitle').value;
+            const excerpt = document.getElementById('postExcerpt').value;
+            const content = document.getElementById('postContent').innerHTML;
+            const status = document.getElementById('postStatus').value;
+            
+            if (!title || !content) {
+                alert('Title and content are required');
+                return;
+            }
+            
+            const formData = new FormData();
+            formData.append('title', title);
+            formData.append('excerpt', excerpt);
+            formData.append('content', content);
+            formData.append('status', status);
+            
+            const imageInput = document.getElementById('postImage');
+            if (imageInput.files[0]) {
+                formData.append('featured_image', imageInput.files[0]);
+            }
+            
+            try {
+                const result = await API.upload('/posts', formData);
+                if (result.success) {
+                    closeModal('postModal');
+                    loadPosts(currentPostPage);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Failed to save post');
+            }
+        }
+
+        async function deletePost(id) {
+            if (!confirm('Delete this post?')) return;
+            
+            try {
+                await API.delete(`/posts/${id}`);
+                loadPosts(currentPostPage);
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        // Modal helpers
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        function renderPagination(containerId, currentPage, totalPages, callback) {
+            const container = document.getElementById(containerId);
+            if (totalPages <= 1) {
+                container.innerHTML = '';
+                return;
+            }
+            
+            let html = '';
+            html += `<button ${currentPage === 1 ? 'disabled' : ''} onclick="${callback.name}(${currentPage - 1})">Prev</button>`;
+            
+            for (let i = 1; i <= totalPages; i++) {
+                if (i === 1 || i === totalPages || (i >= currentPage - 1 && i <= currentPage + 1)) {
+                    html += `<button class="${i === currentPage ? 'active' : ''}" onclick="${callback.name}(${i})">${i}</button>`;
+                } else if (i === currentPage - 2 || i === currentPage + 2) {
+                    html += `<button disabled>...</button>`;
+                }
+            }
+            
+            html += `<button ${currentPage === totalPages ? 'disabled' : ''} onclick="${callback.name}(${currentPage + 1})">Next</button>`;
+            container.innerHTML = html;
+        }
+
+        // Close modals on overlay click
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) {
+                    overlay.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

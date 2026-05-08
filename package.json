@@ -1,0 +1,32 @@
+{
+  "name": "clompute-website",
+  "version": "1.0.0",
+  "description": "Clompute - Independent Cloud & Remote IT Support Website",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "it-support",
+    "remote-support",
+    "cloud-support",
+    "website"
+  ],
+  "author": "Clompute",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^12.9.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.1.1",
+    "nodemailer": "^8.0.7",
+    "sqlite3": "^6.0.1"
+  }
+}
